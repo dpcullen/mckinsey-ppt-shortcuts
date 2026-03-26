@@ -476,8 +476,8 @@ Flash(msg) {
 ^+o:: {
     if !(ppt := GetPPT()) || !(shapes := GetShapes(ppt))
         return
+    current := 12
     try current := shapes.Item(1).TextFrame.TextRange.Font.Size
-    catch current := 12
     result := InputBox("Enter new font size (pt):", "McK — Change Font Size", "w220 h100", current)
     if result.Result = "OK" && IsNumber(result.Value) {
         sz := Number(result.Value)
